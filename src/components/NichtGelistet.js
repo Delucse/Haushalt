@@ -25,7 +25,7 @@ const NichtGelistet = ({ print }) => {
             abschlussFilteredDf.sortBy('Zeitstempel', true).toCollection()[0][
                 'Zeitstempel'
             ],
-        ).isBetween(range[0], range[1]);
+        ).isBetween(range[0], range[1], undefined, '[]');
 
     const ausgaben = umsatzFilteredDf
         ?.filter({ Art: 'Ausgabe' })
