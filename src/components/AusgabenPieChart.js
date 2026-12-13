@@ -3,6 +3,7 @@ import { Doughnut } from 'react-chartjs-2';
 
 import { useSelector } from 'react-redux';
 import generateColor from '../utils/color';
+import useAverage from '../utils/useAverage';
 import { useTheme } from '@mui/material';
 
 function AusgabenPieChart({ print }) {
@@ -22,8 +23,16 @@ function AusgabenPieChart({ print }) {
         .groupBy('Typ')
         .aggregate((group) => group.stat.sum('Betrag'))
         .rename('aggregation', 'Betrag');
-    const sum = Math.round(aggregated.stat.sum('Betrag') * 100) / 100;
-    const aggregatedCollection = aggregated?.toCollection();
+    // with the average active: amount per interval (month, quarter, year)
+    const { active, intervalCount } = useAverage();
+    const aggregatedCollection = aggregated?.toCollection().map((c) => ({
+        ...c,
+        Betrag: active ? c.Betrag / intervalCount : c.Betrag,
+    }));
+    const sum =
+        Math.round(
+            aggregatedCollection.reduce((s, c) => s + c.Betrag, 0) * 100,
+        ) / 100;
 
     const theme = useTheme();
     const colors = generateColor(
@@ -70,7 +79,7 @@ function AusgabenPieChart({ print }) {
                                             style: 'percent',
                                         })
                                         .replace('-', '- ')} bzw.`,
-                                    ` ${context.raw
+                                    ` ${active ? 'Ø ' : ''}${context.raw
                                         .toLocaleString('de-DE', {
                                             minimumFractionDigits: 2,
                                             maximumFractionDigits: 2,

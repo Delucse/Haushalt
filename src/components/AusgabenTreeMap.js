@@ -4,6 +4,7 @@ import { TreemapController, TreemapElement } from 'chartjs-chart-treemap';
 
 import { useSelector } from 'react-redux';
 import generateColor from '../utils/color';
+import useAverage from '../utils/useAverage';
 import { useTheme } from '@mui/material';
 import { useState } from 'react';
 
@@ -23,8 +24,16 @@ function AusgabenTreeMap({ print }) {
         .groupBy(filterCategoryType)
         .aggregate((group) => group.stat.sum('Betrag'))
         .rename('aggregation', 'Betrag');
-    const sum = Math.round(aggregated.stat.sum('Betrag') * 100) / 100;
-    const aggregatedCollection = aggregated?.toCollection();
+    // with the average active: amount per interval (month, quarter, year)
+    const { active, intervalCount } = useAverage();
+    const aggregatedCollection = aggregated?.toCollection().map((c) => ({
+        ...c,
+        Betrag: active ? c.Betrag / intervalCount : c.Betrag,
+    }));
+    const sum =
+        Math.round(
+            aggregatedCollection.reduce((s, c) => s + c.Betrag, 0) * 100,
+        ) / 100;
 
     const theme = useTheme();
     const colors = generateColor(
@@ -105,7 +114,7 @@ function AusgabenTreeMap({ print }) {
                                             style: 'percent',
                                         })
                                         .replace('-', '- ')} bzw.`,
-                                    ` ${ctx.raw._data.data
+                                    ` ${active ? 'Ø ' : ''}${ctx.raw._data.data
                                         .toLocaleString('de-DE', {
                                             minimumFractionDigits: 2,
                                             maximumFractionDigits: 2,

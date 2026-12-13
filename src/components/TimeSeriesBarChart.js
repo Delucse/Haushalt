@@ -6,7 +6,30 @@ import { useTheme } from '@mui/material';
 
 import moment from 'moment';
 
-function TimeSeriesBarChart({ datasets, scales = {}, tooltip = {}, print }) {
+// Combines all intervals into a single bar: per dataset the
+// total divided by the number of intervals (average per interval)
+const averageDatasets = (datasets, { intervalCount, label }) =>
+    datasets
+        .filter((dataset) => dataset.type !== 'line')
+        .map((dataset) => ({
+            ...dataset,
+            data: [
+                {
+                    x: label,
+                    y:
+                        dataset.data.reduce((total, d) => total + d.y, 0) /
+                        intervalCount,
+                },
+            ],
+        }));
+
+function TimeSeriesBarChart({
+    datasets,
+    scales = {},
+    tooltip = {},
+    average,
+    print,
+}) {
     const { y, ...otherScales } = scales;
     const { callbacks, otherTooltip } = tooltip;
     const timeRange = useSelector((state) => state.filter.time.range);
@@ -18,11 +41,25 @@ function TimeSeriesBarChart({ datasets, scales = {}, tooltip = {}, print }) {
         datasets.length > 0 ? (
             <Bar
                 data={{
-                    datasets: datasets,
+                    datasets: average
+                        ? averageDatasets(datasets, average)
+                        : datasets,
                 }}
                 options={{
                     scales: {
-                        x: {
+                        x: average
+                            ? {
+                                  type: 'category',
+                                  labels: [average.label],
+                                  stacked: true,
+                                  grid: { display: false, drawTicks: true },
+                                  ticks: {
+                                      color: !print
+                                          ? theme.palette.text.primary
+                                          : '#000',
+                                  },
+                              }
+                            : {
                             suggestedMin: moment(timeRange[0]),
                             suggestedMax: moment(timeRange[1]).startOf(
                                 interval === 'Quartal'

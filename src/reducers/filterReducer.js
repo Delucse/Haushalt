@@ -12,6 +12,7 @@ import {
     FILTER_PREV_RESET,
     FILTER_PARTIAL_RESET,
     FILTER_RESET,
+    FILTER_AVERAGE,
 } from '../actions/types';
 
 const initialState = {
@@ -27,6 +28,7 @@ const initialState = {
     },
     count: 0,
     prev: {},
+    average: false,
 };
 
 const reducer = (state = initialState, action) => {
@@ -147,6 +149,11 @@ const reducer = (state = initialState, action) => {
                 },
                 count: 0,
                 prev: {},
+            };
+        case FILTER_AVERAGE:
+            return {
+                ...state,
+                average: action.payload,
             };
         default:
             return state;

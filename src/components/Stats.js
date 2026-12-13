@@ -2,10 +2,20 @@ import { useSelector } from 'react-redux';
 
 import { Box, Stack } from '@mui/material';
 
+import useAverage from '../utils/useAverage';
+import { average } from '../utils/average';
+
 import Icon from '@mdi/react';
 import { mdiCartVariant, mdiCashMultiple, mdiPiggyBank } from '@mdi/js';
 
-export const Stat = ({ betrag, percent, icon, print, quantity = 3 }) => {
+export const Stat = ({
+    betrag,
+    percent,
+    icon,
+    print,
+    quantity = 3,
+    showAverage,
+}) => {
     return (
         <Stack
             direction="row"
@@ -74,6 +84,17 @@ export const Stat = ({ betrag, percent, icon, print, quantity = 3 }) => {
                             fontSize: '20px',
                         }}
                     >
+                        {showAverage && (
+                            <span
+                                style={{
+                                    fontSize: '14px',
+                                    marginTop: '5px',
+                                    marginRight: '5px',
+                                }}
+                            >
+                                Ø{' '}
+                            </span>
+                        )}
                         {betrag
                             .toLocaleString('de-DE', {
                                 minimumFractionDigits: 2,
@@ -126,10 +147,18 @@ const Stats = ({ print }) => {
         .stat.sum('Betrag');
     const umsatz = umsatzFilteredDf?.stat.sum('Umsatz');
     const umsatzDf = useSelector((state) => state.dataframe.original.umsatz);
+    const { active, intervalCount } = useAverage();
+    const averageOf = (total) =>
+        active ? average(total, intervalCount) : total;
 
     return umsatzDf ? (
         <Stack direction="column" sx={{ height: '100%' }}>
-            <Stat betrag={einnahmen} icon={mdiCashMultiple} print={print} />
+            <Stat
+                betrag={averageOf(einnahmen)}
+                icon={mdiCashMultiple}
+                print={print}
+                showAverage={active}
+            />
             <Box
                 sx={{
                     borderBottom: '1px solid',
@@ -141,10 +170,11 @@ const Stats = ({ print }) => {
                 }}
             />
             <Stat
-                betrag={ausgaben}
+                betrag={averageOf(ausgaben)}
                 icon={mdiCartVariant}
                 percent={einnahmen !== 0 && ausgaben / einnahmen}
                 print={print}
+                showAverage={active}
             />
             <Box
                 sx={{
@@ -157,10 +187,11 @@ const Stats = ({ print }) => {
                 }}
             />
             <Stat
-                betrag={umsatz}
+                betrag={averageOf(umsatz)}
                 icon={mdiPiggyBank}
                 percent={einnahmen !== 0 && umsatz / einnahmen}
                 print={print}
+                showAverage={active}
             />
         </Stack>
     ) : null;

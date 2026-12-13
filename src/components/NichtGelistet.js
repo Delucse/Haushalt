@@ -7,9 +7,16 @@ import { Box, Stack, useMediaQuery, useTheme } from '@mui/material';
 import Icon from '@mdi/react';
 import { mdiFormatListBulletedTriangle } from '@mdi/js';
 
+import useAverage from '../utils/useAverage';
+import { average } from '../utils/average';
+
 import { Stat } from './Stats';
 
 const NichtGelistet = ({ print }) => {
+    const { active, intervalCount } = useAverage();
+    const averageOf = (total) =>
+        active ? average(total, intervalCount) : total;
+
     const range = useSelector((state) => state.filter.time.range);
     const umsatzFilteredDf = useSelector(
         (state) => state.dataframe.filtered.umsatz,
@@ -47,13 +54,16 @@ const NichtGelistet = ({ print }) => {
         >
             <Stat
                 quantity={1}
-                betrag={isNichtGelistet ? nichtGelistet : 'keine Angabe'}
+                betrag={
+                    isNichtGelistet ? averageOf(nichtGelistet) : 'keine Angabe'
+                }
                 icon={mdiFormatListBulletedTriangle}
                 percent={
                     isNichtGelistet && ausgaben !== 0
                         ? nichtGelistet / ausgaben
                         : undefined
                 }
+                showAverage={active}
             />
         </Box>
     ) : (
@@ -108,16 +118,31 @@ const NichtGelistet = ({ print }) => {
                     wordWrap: 'anywhere',
                 }}
             >
-                {isNichtGelistet
-                    ? nichtGelistet
-                          .toLocaleString('de-DE', {
-                              minimumFractionDigits: 2,
-                              maximumFractionDigits: 2,
-                              style: 'currency',
-                              currency: 'EUR',
-                          })
-                          .replace('-', '- ')
-                    : 'keine Angabe'}
+                {isNichtGelistet ? (
+                    <>
+                        {active && (
+                            <span
+                                style={{
+                                    fontSize: '14px',
+                                    marginTop: '5px',
+                                    marginRight: '5px',
+                                }}
+                            >
+                                Ø{' '}
+                            </span>
+                        )}
+                        {averageOf(nichtGelistet)
+                            .toLocaleString('de-DE', {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2,
+                                style: 'currency',
+                                currency: 'EUR',
+                            })
+                            .replace('-', '- ')}
+                    </>
+                ) : (
+                    'keine Angabe'
+                )}
             </Box>
         </Stack>
     );

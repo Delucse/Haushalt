@@ -5,6 +5,7 @@ import { useTheme } from '@mui/material';
 import TimeSeriesBarChart from './TimeSeriesBarChart';
 
 import generateColor from '../utils/color';
+import useAverage from '../utils/useAverage';
 
 function UmsatzBarChart({ print }) {
     const interval = useSelector((state) => state.filter.time.interval);
@@ -33,6 +34,8 @@ function UmsatzBarChart({ print }) {
         };
     });
 
+    const averageOf = useAverage();
+
     const theme = useTheme();
     const colors = generateColor(
         theme.palette.secondary.main,
@@ -54,7 +57,7 @@ function UmsatzBarChart({ print }) {
         });
         scales.y = { position: 'left', stacked: false, min: undefined };
 
-        if (data.length > 1) {
+        if (data.length > 1 && !averageOf.active) {
             datasets.push({
                 label: 'kum. Umsatz',
                 data: data.reduce(
@@ -104,6 +107,14 @@ function UmsatzBarChart({ print }) {
                 position: 'nearest',
                 callbacks: { footer: () => [] },
             }}
+            average={
+                averageOf.active
+                    ? {
+                          intervalCount: averageOf.intervalCount,
+                          label: `Ø je ${averageOf.interval}`,
+                      }
+                    : undefined
+            }
             print={print}
         />
     );

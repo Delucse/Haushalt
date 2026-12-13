@@ -5,6 +5,7 @@ import { useTheme } from '@mui/material';
 import TimeSeriesBarChart from './TimeSeriesBarChart';
 
 import generateColor from '../utils/color';
+import useAverage from '../utils/useAverage';
 
 function AusgabenBarChart({ print }) {
     const filterCategoryType = useSelector(
@@ -33,6 +34,8 @@ function AusgabenBarChart({ print }) {
             .sortBy(filterCategoryType, true)
             .toDict()[filterCategoryType] || [];
 
+    const averageOf = useAverage();
+
     const theme = useTheme();
     const colors = generateColor(
         theme.palette.secondary.main,
@@ -57,6 +60,14 @@ function AusgabenBarChart({ print }) {
                     borderColor: theme.palette.background.default,
                 };
             })}
+            average={
+                averageOf.active
+                    ? {
+                          intervalCount: averageOf.intervalCount,
+                          label: `Ø je ${averageOf.interval}`,
+                      }
+                    : undefined
+            }
             print={print}
         />
     );

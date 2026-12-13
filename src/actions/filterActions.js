@@ -13,6 +13,7 @@ import {
     FILTER_PREV_WORD,
     FILTER_PREV_TAGS,
     FILTER_PARTIAL_RESET,
+    FILTER_AVERAGE,
 } from './types';
 
 export const filterDataframe = () => (dispatch, getState) => {
@@ -184,4 +185,8 @@ export const setPrevFilterTimeRange = (range) => (dispatch) => {
 
 export const setResetPrevFilter = () => (dispatch) => {
     dispatch({ type: FILTER_PREV_RESET });
+};
+
+export const setAverage = (active) => (dispatch) => {
+    dispatch({ type: FILTER_AVERAGE, payload: active });
 };
