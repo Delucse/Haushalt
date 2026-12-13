@@ -16,6 +16,8 @@ import {
     FILTER_AVERAGE,
 } from './types';
 
+import { snackbarMessage } from './messageActions';
+
 export const filterDataframe = () => (dispatch, getState) => {
     const { dataframe, filter } = getState();
     const { word, tags, kategorien, kategorieTyp, art, typ, time } = filter;
@@ -189,4 +191,10 @@ export const setResetPrevFilter = () => (dispatch) => {
 
 export const setAverage = (active) => (dispatch) => {
     dispatch({ type: FILTER_AVERAGE, payload: active });
+    dispatch(
+        snackbarMessage(
+            `Der Durchschnitt wurde erfolgreich ${active ? '' : 'de'}aktiviert`,
+            `resetSettings`,
+        ),
+    );
 };
