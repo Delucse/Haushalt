@@ -3,6 +3,7 @@ import {
     resetFilter,
     setFilter,
     setPrevFilterArts,
+    setPrevFilterAverage,
     setPrevFilterCategories,
     setPrevFilterTags,
     setPrevFilterTypes,
@@ -13,6 +14,7 @@ import { Box, Chip } from '@mui/material';
 
 import Icon from '@mdi/react';
 import {
+    mdiCircleOffOutline,
     mdiCrosshairs,
     mdiDelete,
     mdiFolderMultipleOutline,
@@ -23,7 +25,7 @@ import {
 
 const ActiveFilter = ({ except }) => {
     const dispatch = useDispatch();
-    const { kategorien, art, typ, tags, word, count } = useSelector(
+    const { kategorien, art, typ, tags, word, count, average } = useSelector(
         (state) => state.filter,
     );
 
@@ -54,6 +56,25 @@ const ActiveFilter = ({ except }) => {
                         }
                         onDelete={() => {
                             dispatch(resetFilter());
+                        }}
+                    />
+                )}
+                {average && (
+                    <Chip
+                        size="small"
+                        color="primary"
+                        label={'Durchschnitt'}
+                        icon={
+                            <Icon
+                                path={mdiCircleOffOutline}
+                                rotate={90}
+                                size={0.5}
+                                style={{ marginLeft: '8px' }}
+                            />
+                        }
+                        onDelete={() => {
+                            dispatch(setPrevFilterAverage(false));
+                            dispatch(setFilter());
                         }}
                     />
                 )}

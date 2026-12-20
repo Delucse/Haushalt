@@ -13,10 +13,8 @@ import {
     FILTER_PREV_WORD,
     FILTER_PREV_TAGS,
     FILTER_PARTIAL_RESET,
-    FILTER_AVERAGE,
+    FILTER_PREV_AVERAGE,
 } from './types';
-
-import { snackbarMessage } from './messageActions';
 
 export const filterDataframe = () => (dispatch, getState) => {
     const { dataframe, filter } = getState();
@@ -185,16 +183,10 @@ export const setPrevFilterTimeRange = (range) => (dispatch) => {
     });
 };
 
-export const setResetPrevFilter = () => (dispatch) => {
-    dispatch({ type: FILTER_PREV_RESET });
+export const setPrevFilterAverage = (active) => (dispatch) => {
+    dispatch({ type: FILTER_PREV_AVERAGE, payload: active });
 };
 
-export const setAverage = (active) => (dispatch) => {
-    dispatch({ type: FILTER_AVERAGE, payload: active });
-    dispatch(
-        snackbarMessage(
-            `Der Durchschnitt wurde erfolgreich ${active ? '' : 'de'}aktiviert`,
-            `resetSettings`,
-        ),
-    );
+export const setResetPrevFilter = () => (dispatch) => {
+    dispatch({ type: FILTER_PREV_RESET });
 };

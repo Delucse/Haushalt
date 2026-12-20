@@ -1,36 +1,37 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { setAverage } from '../actions/filterActions';
+import { setPrevFilterAverage } from '../actions/filterActions';
 
-import Icon from '@mdi/react';
-import { mdiCircleOffOutline } from '@mdi/js';
+import { Box } from '@mui/material';
 
-import IconButton from './IconButton';
+import Switch from './Switch';
 
 const AverageButton = () => {
     const dispatch = useDispatch();
-    const active = useSelector((state) => state.filter.average);
+    const active = useSelector((state) =>
+        state.filter.prev.average !== undefined
+            ? state.filter.prev.average
+            : state.filter.average,
+    );
 
     return (
-        <IconButton
-            onClick={() => dispatch(setAverage(!active))}
+        <Box
             sx={{
-                width: '33.6px',
-                height: '33.6px',
-                color: (theme) =>
-                    active
-                        ? theme.palette.primary.main
-                        : theme.palette.primary.light,
-                background: (theme) => theme.palette.background.default,
-                '&:hover': {
-                    color: (theme) =>
-                        active
-                            ? theme.palette.primary.light
-                            : theme.palette.primary.main,
-                },
+                height: '56px',
+                boxSizing: 'border-box',
+                alignItems: 'center',
+                display: 'flex',
+                padding: '0 14px',
+                border: '1px solid rgba(0, 0, 0, 0.23)',
             }}
         >
-            <Icon path={mdiCircleOffOutline} />
-        </IconButton>
+            <Switch
+                label="Durchschnitt"
+                checked={active}
+                onChange={(e) =>
+                    dispatch(setPrevFilterAverage(e.target.checked))
+                }
+            />
+        </Box>
     );
 };
 

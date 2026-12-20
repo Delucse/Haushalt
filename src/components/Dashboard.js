@@ -23,7 +23,6 @@ import Dialog from './Dialog';
 import Print from './Print';
 import Loader from './Loader';
 import Filter from './Filter';
-import AverageButton from './AverageButton';
 import EinnahmenBarChart from './EinnahmenBarChart';
 import AusgabenBarChart from './AusgabenBarChart';
 import UmsatzBarChart from './UmsatzBarChart';
@@ -165,7 +164,6 @@ const Dashboard = ({ print }) => {
                         <Box sx={{ width: '100%' }}>
                             <Filter print={print} />
                         </Box>
-                        {!print && <AverageButton />}
                     </Box>
                     <Box
                         sx={{

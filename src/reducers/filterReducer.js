@@ -9,10 +9,10 @@ import {
     FILTER_PREV_ART,
     FILTER_PREV_TIME_RANGE,
     FILTER_PREV_TIME_INTERVAL,
+    FILTER_PREV_AVERAGE,
     FILTER_PREV_RESET,
     FILTER_PARTIAL_RESET,
     FILTER_RESET,
-    FILTER_AVERAGE,
 } from '../actions/types';
 
 const initialState = {
@@ -47,7 +47,8 @@ const reducer = (state = initialState, action) => {
                     state.art.length +
                     state.typ.length +
                     state.tags.length +
-                    (state.word.length > 0 ? 1 : 0),
+                    (state.word.length > 0 ? 1 : 0) +
+                    (state.average ? 1 : 0),
             };
         case FILTER_PREV_WORD:
             return {
@@ -118,6 +119,14 @@ const reducer = (state = initialState, action) => {
                     },
                 },
             };
+        case FILTER_PREV_AVERAGE:
+            return {
+                ...state,
+                prev: {
+                    ...state.prev,
+                    average: action.payload,
+                },
+            };
         case FILTER_PREV_RESET:
             return {
                 ...state,
@@ -149,11 +158,6 @@ const reducer = (state = initialState, action) => {
                 },
                 count: 0,
                 prev: {},
-            };
-        case FILTER_AVERAGE:
-            return {
-                ...state,
-                average: action.payload,
             };
         default:
             return state;

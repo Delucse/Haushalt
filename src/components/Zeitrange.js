@@ -10,6 +10,7 @@ import moment from 'moment';
 
 import Datefield from './Datefield';
 import Autocomplete from './Autocomplete';
+import AverageButton from './AverageButton';
 
 const Zeitrange = () => {
     const dispatch = useDispatch();
@@ -28,7 +29,7 @@ const Zeitrange = () => {
     return (
         umsatzDf && (
             <Grid container spacing={1.5}>
-                <Grid item xxs={12} sm={4}>
+                <Grid item xxs={12} sm={6} md={3} order={1}>
                     <Autocomplete
                         value={interval}
                         placeholder={'Interval'}
@@ -45,7 +46,13 @@ const Zeitrange = () => {
                         }
                     />
                 </Grid>
-                <Grid item xxs={12} sm={4}>
+                <Grid
+                    item
+                    xxs={12}
+                    sm={6}
+                    md={3}
+                    order={{ xxs: 3, sm: 3, md: 2 }}
+                >
                     <Datefield
                         value={range[0]}
                         interval={interval}
@@ -99,7 +106,13 @@ const Zeitrange = () => {
                         }`}
                     />
                 </Grid>
-                <Grid item xxs={12} sm={4}>
+                <Grid
+                    item
+                    xxs={12}
+                    sm={6}
+                    md={3}
+                    order={{ xxs: 3, sm: 4, md: 3 }}
+                >
                     <Datefield
                         value={range[1]}
                         interval={interval}
@@ -152,6 +165,15 @@ const Zeitrange = () => {
                                   : 'YYYY'
                         }`}
                     />
+                </Grid>
+                <Grid
+                    item
+                    xxs={12}
+                    sm={6}
+                    md={3}
+                    order={{ xxs: 4, sm: 2, md: 4 }}
+                >
+                    <AverageButton />
                 </Grid>
             </Grid>
         )
