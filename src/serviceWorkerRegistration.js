@@ -58,6 +58,23 @@ function registerValidSW(swUrl, config) {
     navigator.serviceWorker
         .register(swUrl)
         .then((registration) => {
+            // A new version was downloaded earlier and is still waiting
+            if (registration.waiting && navigator.serviceWorker.controller) {
+                if (config && config.onWaitingAtStart) {
+                    config.onWaitingAtStart(registration);
+                } else if (config && config.onUpdate) {
+                    config.onUpdate(registration);
+                }
+            }
+
+            // Look for a new version when the app is opened and when it
+            // comes back to the foreground
+            const checkForUpdate = () => registration.update().catch(() => {});
+            checkForUpdate();
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') checkForUpdate();
+            });
+
             registration.onupdatefound = () => {
                 const installingWorker = registration.installing;
                 if (installingWorker == null) {

@@ -12,6 +12,8 @@ import 'react-toastify/dist/ReactToastify.css';
 import Icon from '@mdi/react';
 import { mdiClose } from '@mdi/js';
 
+import { applyUpdate } from '../utils/serviceWorkerUpdate';
+
 function CloseButton({ close }) {
     return (
         <IconButton
@@ -35,6 +37,23 @@ const StyledToastContainer = styled(ToastContainer)({
     },
 });
 
+// content of the update toast: a click on it activates the new version
+function UpdateMessage({ message }) {
+    return (
+        <div
+            onClick={applyUpdate}
+            style={{
+                margin: '-14px 0 -14px -14px',
+                padding: '14px 0 14px 14px',
+                cursor: 'pointer',
+                flexGrow: 1,
+            }}
+        >
+            {message}
+        </div>
+    );
+}
+
 function Toast() {
     const art = useSelector((state) => state.message.art);
     const message = useSelector((state) => state.message.message);
@@ -43,9 +62,22 @@ function Toast() {
 
     const theme = useTheme();
 
+    // the type gets a timestamp appended (see messageReducer)
+    const isUpdateApp =
+        typeof type === 'string' && type.startsWith('updateApp');
+
     useEffect(() => {
         if (art === 'snackbar') {
-            toast(message);
+            if (isUpdateApp) {
+                // stays until it is closed or the new version is activated
+                toast(<UpdateMessage message={message} />, {
+                    toastId: 'updateApp',
+                    autoClose: false,
+                    closeOnClick: false,
+                });
+            } else {
+                toast(message);
+            }
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [art, message, type]);
@@ -53,18 +85,16 @@ function Toast() {
     return (
         <StyledToastContainer
             position="bottom-left"
-            autoClose={
-                type === 'updateApp' || autoClose === false ? false : 3000
-            }
+            autoClose={autoClose === false ? false : 3000}
             limit={4}
             hideProgressBar={false}
             newestOnTop={true}
-            closeOnClick={type !== 'updateApp'}
+            closeOnClick
             rtl={false}
             pauseOnFocusLoss
             draggable
             pauseOnHover
-            closeButton={type !== 'updateApp' ? CloseButton : <></>}
+            closeButton={CloseButton}
             style={{
                 marginBottom: useMediaQuery(theme.breakpoints.down('sm'))
                     ? 'calc(56px - 8px)'
