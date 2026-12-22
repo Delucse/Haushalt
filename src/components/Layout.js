@@ -28,6 +28,8 @@ import Save from './Save';
 import { useDispatch, useSelector } from 'react-redux';
 import Prompt from './Prompt';
 import { logout } from '../actions/authActions';
+import DemoBanner from './DemoBanner';
+import DemoTour from './DemoTour';
 import IconButton from './IconButton';
 
 const Nav = () => {
@@ -51,6 +53,7 @@ const Nav = () => {
     return isAuthenticated ? (
         <>
             <IconButton
+                data-tour="nav-add"
                 color="inherit"
                 onClick={
                     simple
@@ -68,6 +71,7 @@ const Nav = () => {
                 <Icon path={mdiChartArc} size={1.4} />
             </IconButton>
             <IconButton
+                data-tour="nav-search"
                 color="inherit"
                 onClick={
                     simple
@@ -233,6 +237,7 @@ const Tab = ({ value }) => {
 
     return (
         <Tabs
+            data-tour="tabs"
             value={value}
             onChange={(event, newValue) => navigate(newValue)}
             sx={{
@@ -321,7 +326,9 @@ const Layout = () => {
 
     return (
         <>
-            {pathname === '/' || pathname.startsWith('/quelle') ? (
+            {pathname === '/' ||
+            pathname === '/demo' ||
+            pathname.startsWith('/quelle') ? (
                 <Box
                     sx={{
                         minHeight: '100vh',
@@ -365,8 +372,10 @@ const Layout = () => {
                             <Nav />
                         </Toolbar>
                     </AppBar>
+                    <DemoBanner />
                     {isTab && <Tab value={pathname} />}
                     <Box
+                        data-tour="content"
                         sx={{
                             p: 2,
                             minHeight: `calc(100vh - 56px${
@@ -405,6 +414,7 @@ const Layout = () => {
                     </AppBar>
                     <Save />
                     <Prompt />
+                    <DemoTour />
                 </>
             )}
             <Toast />

@@ -25,6 +25,7 @@ import AbschlussTable from './components/AbschlussTable';
 import UmbuchungTable from './components/UmbuchungTable';
 import Faq from './components/Faq';
 import NotFound from './components/NotFound';
+import Demo from './components/Demo';
 
 ChartJS.register(BarElement, TimeSeriesScale);
 moment.locale('de');
@@ -132,6 +133,7 @@ function App() {
                                 </PrivateRoute>
                             }
                         />
+                        <Route path="/demo" element={<Demo />} />
                         <Route path="/faq" element={<Faq />} />
                     </Route>
                     <Route path="*" element={<NotFound />} />

@@ -9,6 +9,7 @@ export const AUTH_SUCCESS = 'AUTH_SUCCESS';
 export const AUTH_ERROR = 'AUTH_ERROR';
 export const AUTH_PROGRESS = 'AUTH_PROGRESS';
 export const AUTH_LOGOUT = 'AUTH_LOGOUT';
+export const AUTH_DEMO = 'AUTH_DEMO';
 
 // files
 export const FILE_SUCCESS = 'FILE_SUCCESS';
@@ -54,3 +55,4 @@ export const SETTING_SIMPLE = 'SETTING_SIMPLE';
 export const SETTING_THEME = 'SETTING_THEME';
 export const SETTING_MODE = 'SETTING_MODE';
 export const SETTING_COLOR = 'SETTING_COLOR';
+export const TOUR_SET = 'TOUR_SET';

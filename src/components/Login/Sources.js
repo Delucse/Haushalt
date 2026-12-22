@@ -8,7 +8,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Box, Divider, Typography, useMediaQuery } from '@mui/material';
 
 import Icon from '@mdi/react';
-import { mdiFolderOpen, mdiArrowLeftThin, mdiPiggyBank } from '@mdi/js';
+import {
+    mdiFolderOpen,
+    mdiArrowLeftThin,
+    mdiPiggyBank,
+    mdiPlayCircleOutline,
+} from '@mdi/js';
 
 import { ReactComponent as FilenLogo } from '../../media/Filen_Logo.svg';
 import { ReactComponent as FilenLogoName } from '../../media/Filen_Logo_Name.svg';
@@ -235,6 +240,60 @@ const Sources = ({ preview }) => {
                     </Box>
                 )}
             </Box>
+            {preview && (
+                <>
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '12px',
+                            margin: '22px 0',
+                            color: (theme) => theme.palette.text.secondary,
+                            fontSize: '14px',
+                        }}
+                    >
+                        <Divider sx={{ flex: 1 }} />
+                        oder zunächst ohne Anmeldung testen
+                        <Divider sx={{ flex: 1 }} />
+                    </Box>
+                    <Box
+                        role="button"
+                        onClick={() => navigate('/demo')}
+                        sx={{
+                            boxSizing: 'border-box',
+                            height: '80px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontWeight: 'bold',
+                            border: (theme) =>
+                                `2px solid ${theme.palette.primary.main}`,
+                            background: (theme) =>
+                                `${theme.palette.primary.light}14`,
+                            color: (theme) => theme.palette.primary.main,
+                            cursor: 'pointer',
+                            '&:hover, &:focus-visible': {
+                                background: (theme) =>
+                                    `${theme.palette.primary.main}14`,
+                            },
+                        }}
+                    >
+                        <Icon
+                            path={mdiPlayCircleOutline}
+                            size={1.413}
+                            color="#006400"
+                        />
+                        <span
+                            style={{
+                                marginLeft: '5px',
+                                fontSize: '18px',
+                            }}
+                        >
+                            Demo
+                        </span>
+                    </Box>
+                </>
+            )}
         </Box>
     );
 };

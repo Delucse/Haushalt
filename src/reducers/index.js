@@ -5,6 +5,7 @@ import fileReducer from './fileReducer';
 import dataframeReducer from './dataframeReducer';
 import filterReducer from './filterReducer';
 import settingsReducer from './settingsReducer';
+import tourReducer from './tourReducer';
 
 export default combineReducers({
     message: messageReducer,
@@ -13,4 +14,5 @@ export default combineReducers({
     dataframe: dataframeReducer,
     filter: filterReducer,
     settings: settingsReducer,
+    tour: tourReducer,
 });

@@ -515,6 +515,8 @@ const getFile = (fileName) => (dispatch, getState) => {
 
 export const uploadFile = (fileName) => (dispatch, getState) => {
     const state = getState();
+    // the demo never saves anything
+    if (state.auth.demo) return;
     if (state.settings.autoSave || state.file.progress) {
         const type = state.auth.type;
         const file = dispatch(getFile(fileName));

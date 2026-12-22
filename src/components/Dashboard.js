@@ -66,6 +66,7 @@ const Title = ({ name, onClick, print }) => {
             </Typography>
             {!print && (
                 <IconButton
+                    data-tour="fullscreen"
                     sx={{
                         padding: 0,
                         color: (theme) => theme.palette.primary.light,
@@ -93,9 +94,10 @@ const rows = 6;
 const cols = 24;
 const boxHeight = `calc((100vh - (56px + 2 * 16px + 33.6px + 12px)) / 2)`;
 
-const Item = ({ col, row, sx, order, display, print, children }) => {
+const Item = ({ col, row, sx, order, display, print, tour, children }) => {
     return (
         <Box
+            data-tour={!print ? tour : undefined}
             sx={{
                 gridColumn: !print
                     ? {
@@ -161,7 +163,10 @@ const Dashboard = ({ print }) => {
                                 : '#fff',
                         }}
                     >
-                        <Box sx={{ width: '100%' }}>
+                        <Box
+                            sx={{ width: '100%' }}
+                            data-tour={!print ? 'filter' : undefined}
+                        >
                             <Filter print={print} />
                         </Box>
                     </Box>
@@ -198,6 +203,7 @@ const Dashboard = ({ print }) => {
                             row={3 / 3}
                             order={2}
                             display={settings.stats}
+                            tour="stats"
                             sx={{ padding: '0 12px' }}
                             print={print}
                         >

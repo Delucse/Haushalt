@@ -394,6 +394,7 @@ const Einstellungen = () => {
     const saveSetting = useSelector((state) => state.settings.autoSave);
     const simpleSetting = useSelector((state) => state.settings.simple);
     const authType = useSelector((state) => state.auth.type);
+    const isDemo = useSelector((state) => state.auth.demo);
     const isAuthenticated = useSelector(
         (state) => state.auth.token || authType === 'lokal',
     );
@@ -407,7 +408,7 @@ const Einstellungen = () => {
                 />
                 {isAuthenticated && (
                     <>
-                        <Erinnerung />
+                        {!isDemo && <Erinnerung />}
                         <Dashboard />
                         <Box>
                             <Typography
